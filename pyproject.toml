@@ -1,0 +1,27 @@
+[project]
+name = "multiagent-builder-for-science"
+version = "0.1.0"
+description = "Builds and maintains a team of coding agents for a research project"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.6"]
+
+[dependency-groups]
+dev = ["numpy>=2", "pytest>=8.3", "pytest-xdist>=3.6", "ruff>=0.9"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["B", "BLE", "C90", "E", "F", "I", "PGH", "RUF", "S110", "SIM", "UP"]
+ignore = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["kit"]
+
+[tool.pytest.ini_options]
+addopts = "-q -n 4 --import-mode=importlib"
+testpaths = ["skills", "rules"]

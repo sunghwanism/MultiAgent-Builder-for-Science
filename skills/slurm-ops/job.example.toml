@@ -1,0 +1,15 @@
+name = "train-base"
+command = "srun python train.py configs/base.toml"
+smoke_command = "srun python train.py configs/base_smoke.toml"
+nodes = 1
+gpus_per_node = 4
+cpus_per_task = 8
+memory = "128G"
+time = "12:00:00"
+output_dir = "runs/logs"
+required_environment = ["HOME"]
+
+[resume]
+checkpoint_dir = "runs/checkpoints/train-base"
+signal_seconds = 300
+resume_test = "tests/test_resume.py"

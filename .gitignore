@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+runs/*
+!runs/reports/
+
+.claude/settings.local.json
+
+docs/custom/*
+docs/themes/*
+!docs/themes/_template.md
+docs/changes/*
+!docs/changes/.gitkeep
+.env
+.env.*
+!.env.example

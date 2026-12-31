@@ -1,0 +1,167 @@
+[orchestrator]
+layer = "research"
+about = "coordinates the research cycle and delegates to subagents"
+paths = ["skills/orchestrator"]
+needs = ["hypothesis-log", "collect-signals", "builder", "reviewer", "research-rules"]
+
+[assign-model]
+layer = "core"
+about = "chooses model and effort for each delegated task, and learns from results"
+paths = ["skills/assign-model"]
+
+[hypothesis-log]
+layer = "research"
+about = "one document per hypothesis: plan, runs, result, lesson"
+paths = ["skills/hypothesis-log", "docs/hypotheses"]
+
+[coding-for-model]
+layer = "research"
+about = "implements model changes, with a preflight check before training"
+paths = ["skills/coding-for-model", "kit/case.py"]
+config = ["project.toml#adapters", "project.toml#preflight"]
+needs = ["hypothesis-log"]
+
+[model-review]
+layer = "research"
+about = "tries to disprove a result, checks split overlap, runs the promotion gate"
+paths = ["skills/model-review"]
+config = ["project.toml#splits", "project.toml#gate"]
+needs = ["hypothesis-log", "coding-for-model"]
+
+[collect-signals]
+layer = "research"
+about = "queues failures, papers and feedback for later"
+paths = ["skills/collect-signals", "docs/queue.md"]
+names = ["signal_queue.py"]
+
+[gardening]
+layer = "research"
+about = "fixes low-urgency notes at their root cause"
+paths = ["skills/gardening"]
+needs = ["collect-signals"]
+
+[compact-docs]
+layer = "core"
+about = "saves conversations into docs by theme"
+paths = ["skills/compact-docs", "docs/themes", "kit/transcripts.py"]
+
+[map-project]
+layer = "core"
+about = "maps repository code and the project goal into an Obsidian vault and code guide"
+paths = ["skills/map-project"]
+config = ["project.toml#map"]
+
+[review-usage]
+layer = "core"
+about = "reports which skills, rules and agents are used and proposes what to trim"
+paths = ["skills/review-usage", "kit/transcripts.py"]
+config = ["project.toml#usage"]
+needs = ["evaluate-agents"]
+
+[capture-requests]
+layer = "core"
+about = "notes repeated requests and habits, and recommends them as skills with consent"
+paths = ["skills/capture-requests", "docs/custom", "kit/transcripts.py"]
+config = ["project.toml#custom"]
+needs = ["compact-docs", "add-part"]
+
+[add-part]
+layer = "core"
+about = "adds a skill, agent, workflow or rule and connects it everywhere it is listed"
+paths = ["skills/add-part"]
+
+[cuda-opt]
+layer = "research"
+about = "GPU speed and memory work: benchmark, profile, numeric equivalence"
+paths = ["skills/cuda-opt", "kit/case.py", "kit/numerics.py"]
+config = ["project.toml#gate.optimization", "intent/intent.toml#tolerance", "intent/intent.toml#optimization"]
+needs = ["hypothesis-log"]
+
+[slurm-ops]
+layer = "research"
+about = "submits, watches and resumes jobs on a Slurm cluster"
+paths = ["skills/slurm-ops"]
+config = ["project.toml#slurm"]
+
+[amd-rocm]
+layer = "research"
+about = "runs and tunes models on AMD GPUs"
+paths = ["skills/amd-rocm"]
+config = ["project.toml#rocm"]
+needs = ["cuda-opt", "kernels"]
+
+[scout]
+layer = "research"
+about = "subagent that fills the queue"
+paths = [".claude/agents/scout.md"]
+needs = ["collect-signals"]
+
+[builder]
+layer = "research"
+about = "subagent that implements one hypothesis"
+paths = [".claude/agents/builder.md"]
+needs = ["coding-for-model", "hypothesis-log"]
+
+[reviewer]
+layer = "research"
+about = "subagent that challenges a result it did not build"
+paths = [".claude/agents/reviewer.md"]
+needs = ["model-review", "hypothesis-log"]
+
+[gardener]
+layer = "research"
+about = "subagent that does the gardening"
+paths = [".claude/agents/gardener.md"]
+needs = ["gardening"]
+
+[review-hypothesis]
+layer = "research"
+about = "workflow: several reviewers challenge one hypothesis at once"
+paths = [".claude/workflows/review-hypothesis.js"]
+needs = ["model-review", "hypothesis-log"]
+
+[compact-themes]
+layer = "core"
+about = "workflow: one agent per theme for very long conversations"
+paths = [".claude/workflows/compact-themes.js"]
+needs = ["compact-docs", "capture-requests"]
+
+[evaluation]
+layer = "research"
+about = "rules for evaluation code and tests"
+paths = ["rules/evaluation.md"]
+names = ["evaluation.md"]
+
+[kernels]
+layer = "research"
+about = "rules for custom GPU kernels"
+paths = ["rules/kernels.md"]
+names = ["kernels.md"]
+
+[run-team]
+layer = "core"
+about = "starts agent CLIs in herdr panes, hands them tasks and replaces one that runs out of quota"
+paths = ["skills/run-team", "team.toml"]
+
+[evaluate-agents]
+layer = "core"
+about = "checks that skills, rules and hooks work, and whether each change helped"
+paths = ["skills/evaluate-agents", "docs/changes", "kit/transcripts.py"]
+
+[python-rules]
+layer = "core"
+about = "rules for Python code"
+paths = ["rules/code.md"]
+names = ["code.md"]
+
+[research-rules]
+layer = "research"
+about = "rules for running and judging experiments"
+paths = ["rules/research.md"]
+names = ["research.md"]
+
+[research-style]
+layer = "research"
+about = "answer format for reporting experiments"
+paths = [".claude/output-styles/research.md"]
+names = ["output-styles"]

@@ -1,0 +1,24 @@
+# CLI compatibility
+
+The installer writes selected parts from the builder into the target repository. Codex and Antigravity share real files under `.agents/skills/`. Claude reads its copy from `.claude/skills/`.
+
+| Feature | Claude Code | Codex CLI 0.180.0 | Antigravity CLI 1.6.7 | What is lost |
+|---|---|---|---|---|
+| Skill descriptions | Native catalog | Names and paths by default. The generated `AGENTS.md` block adds descriptions unless the project sets `[features] omit_skill_descriptions = false`. | Native catalog | Codex may need the extra block. A per-user Codex override is outside the installer's view. |
+| Agents and skill preparation | Original role tools, models, efforts and skill preloads | TOML with translated model and effort. Agent instructions request a skill read on startup. Roles without Edit/Write select a read-only profile. | YAML with documented model tiers and supported tool names. Skill paths scope discovery, and instructions request a read on startup. | Model mapping is approximate. Codex has no equivalent role-specific Claude tool list. Tool sets and runtime permissions differ. agy per-role effort and eager skill injection are unverified. |
+| Path rules | Native scoped Markdown | Generated path-to-rule references in `AGENTS.md` | Native glob rules in `.agents/rules/` | Codex agents must follow the reference themselves. |
+| Edit feedback | Edit/Write hook, exit 2 and stderr | `apply_patch` hook, model context in JSON | `edit_file`/`write_file` hook, replaces the result with findings when needed | agy feedback does not preserve the original result. Shell writes do not trigger the dedicated edit hook. |
+| End-of-turn check | [Stop](https://code.claude.com/docs/en/hooks#stop) | [Stop](https://learn.chatgpt.com/docs/hooks#stop) | [Stop](https://antigravity.google/docs/hooks/#stop) | All three supported CLIs have a Stop hook. Older releases without Stop only get direct edit feedback. |
+| Compaction | Reminder after compaction | Reminder on `SessionStart` for `compact` | The generated instructions tell the agent to run `compact-docs` after compaction | agy has no automatic compaction reminder. |
+| Command/file policy | Native settings deny/ask | Command-prefix rules, filesystem permissions profiles, and a patch pre-hook. Approval-sensitive patches get a model reminder. | Project pre-hook for direct file tools and simple shell command prefixes. | Codex read denial requires a generated permissions profile to be active. A different profile or legacy sandbox override can supersede it. Codex has no equivalent path-specific edit approval. agy project hooks fail open on handler errors. The agy check is not a shell sandbox. It does not cover arbitrary wrappers, indirect commands, or reads and writes performed within a shell program. |
+| MCP | Project `.mcp.json` | Project `.codex/config.toml`, with stdio and Streamable HTTP | Documented `.agents/mcp_config.json` | Live agy project discovery is unverified. Its standalone `mcp list` showed global entries only. Provider-specific authentication and transports may need CLI-specific configuration. |
+| Project environment | Native `env` | `shell_environment_policy.set` for shell commands | Set variables in the launching environment when needed | agy omits automatic project environment setup. |
+| Workflow and output style | Native files | Use ordinary delegation and report instructions | Use ordinary delegation and report instructions | No generated workflow command or global output style for Codex or agy. |
+| Transcript reporting | Native JSONL and Claude subagent logs | Project rollouts and archived rollouts | Summary index, readable JSONL when present, and SQLite for supported step records | Evidence is partial. An implicit skill activation may leave only a file read or no usable marker. SQLite indexes are read from their checkpointed state. An agy session not yet indexed, or using an unrecognized format, may not appear. |
+| Automated skill trigger tests | `triggers.py --cli claude` observes the Skill tool call | Omitted | Omitted | A file read or explicit selection does not reliably classify implicit activation in either CLI. |
+
+The role model and effort mapping is in [portable.py](portable.py). The builder's `.mcp.json` supplies the common MCP definitions. The installer merges supported settings into existing files and stops before writing when a TOML layout cannot be merged without rewriting it.
+
+Trust the target project in Codex and review the generated hook definitions in `/hooks`. In Antigravity, use the startup workspace-trust prompt. Install and discovery tests can run offline. Live agy model, hook and custom-role behavior were not verified on this host.
+
+Codex profile syntax follows the [permissions reference](https://learn.chatgpt.com/docs/permissions).

@@ -1,0 +1,33 @@
+goal = "<FILL: what will be true when this project succeeds>"
+why = "<FILL: who needs it and what they do with it>"
+non_goals = ["<FILL: something tempting that is out of scope>"]
+constraints = ["<FILL: data, license, latency or hardware limits>"]
+ask_first = ["<FILL: decisions only a human makes, e.g. changing the test split>"]
+
+[primary_metric]
+name = "<FILL: e.g. val_loss>"
+direction = "<FILL: minimize or maximize>"
+minimum_gain = "<FILL: smallest change that matters, a number>"
+
+[[guardrails]]
+name = "<FILL: metric that must not get worse, e.g. peak_vram_gb>"
+kind = "<FILL: max or min>"
+limit = "<FILL: a number>"
+
+[confirmation]
+seeds = 3
+
+[tolerance]
+output_relative = 0.001
+gradient_relative = 0.01
+
+[optimization]
+minimum_speedup = 1.05
+maximum_memory_ratio = 1.0
+
+[budget]
+run_seconds = 0
+parallel_experiments = 2
+
+[exploration]
+tries = 40

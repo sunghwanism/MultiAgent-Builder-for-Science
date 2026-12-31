@@ -1,0 +1,14 @@
+ask_edit = ["{builder}/intent/**", "{builder}/skills/**", "{builder}/rules/**", "{builder}/.claude/**", "docs/specs/**"]
+deny_edit = ["runs/reports/**", "docs/hypotheses/INDEX.md"]
+deny_read = [".env"]
+deny_command = ["sbatch"]
+
+[environment]
+CUBLAS_WORKSPACE_CONFIG = ":4096:8"
+
+[after_edit]
+command = "uv run -q --project {builder} python {builder}/rules/check.py --hook"
+timeout = 60
+
+[after_compaction]
+say = "The conversation was just compacted; the full transcript is still on disk. Before continuing, run the compact-docs skill for the turns not yet saved in docs/themes, through its last step."

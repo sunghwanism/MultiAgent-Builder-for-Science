@@ -1,0 +1,79 @@
+[project]
+name = "<FILL: short project name>"
+
+[target]
+clis = ["claude", "codex", "agy"]
+root = ".."
+
+[paths]
+source = "src"
+configs = "configs"
+eval = "eval"
+kernels = "kernels"
+runs = "runs"
+reports = "runs/reports"
+hypotheses = "docs/hypotheses"
+themes = "docs/themes"
+specs = "docs/specs"
+custom = "docs/custom"
+changes = "docs/changes"
+queue = "docs/queue.md"
+
+[map]
+vault = ".project-map/vault"
+memory = "docs/memory/project-map.md"
+
+[commands]
+test = "<FILL: unit test command, e.g. pytest -q>"
+train = "<FILL: training command that takes a config path>"
+evaluate = "<FILL: evaluation command that writes a metrics JSON>"
+
+[adapters]
+case = "<FILL: package.module:make_case, returns kit.case.Case>"
+
+[splits]
+train = "<FILL: file or folder of training samples>"
+validation = "<FILL: file or folder of validation samples>"
+test = "<FILL: file or folder of test samples>"
+
+[preflight]
+steps = 200
+learning_rate = 0.001
+target_loss_ratio = 0.1
+
+[gate]
+model = ["split_overlap", "preflight"]
+optimization = ["preflight", "equivalence", "speedup"]
+
+[slurm]
+partition = "<FILL: partition>"
+account = "<FILL: account>"
+long_job_hours = 4
+min_free_gb = 50
+
+[rocm]
+required_environment = ["TRITON_CACHE_DIR", "MIOPEN_USER_DB_PATH"]
+
+[custom]
+minimum_sightings = 3
+minimum_sessions = 2
+ignore_commands = ["cat", "cd", "cp", "echo", "find", "grep", "head", "ls", "mkdir", "mv", "rm", "sed", "sleep", "sort", "tail", "wait", "wc", "which"]
+
+[usage]
+minimum_sessions = 5
+minimum_days = 14
+rare_share = 0.1
+keep = []
+
+[rules]
+max_python_lines = 300
+max_skill_lines = 45
+ignore = [".venv", "runs", "node_modules"]
+hyperparameters = ["lr", "learning_rate", "batch_size", "weight_decay", "dropout", "epochs", "warmup_steps", "temperature", "seed"]
+
+[rules.places]
+Module = ["src/models", "src/losses", "kernels"]
+Dataset = ["src/datasets"]
+
+[rules.forbidden_calls]
+nan_to_num = "find where the NaN starts"

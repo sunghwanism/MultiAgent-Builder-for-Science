@@ -1,0 +1,20 @@
+models = ["haiku", "sonnet", "opus", "fable"]
+efforts = ["low", "medium", "high", "xhigh", "max"]
+ask_first = ["fable", "max"]
+minimum_records = 5
+
+[routine]
+low = ["haiku", "low"]
+high = ["sonnet", "medium"]
+
+[scoped]
+low = ["sonnet", "medium"]
+high = ["opus", "medium"]
+
+[open]
+low = ["opus", "medium"]
+high = ["opus", "high"]
+
+[frontier]
+low = ["opus", "xhigh"]
+high = ["fable", "high"]

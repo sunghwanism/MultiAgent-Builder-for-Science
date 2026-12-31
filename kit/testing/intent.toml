@@ -1,0 +1,31 @@
+goal = "filled"
+why = "filled"
+non_goals = ["filled"]
+constraints = ["filled"]
+ask_first = ["filled"]
+
+[primary_metric]
+name = "val_loss"
+direction = "minimize"
+minimum_gain = 0.1
+
+[[guardrails]]
+name = "peak"
+kind = "max"
+limit = 40
+
+[confirmation]
+seeds = 3
+
+[tolerance]
+output_relative = 0.001
+gradient_relative = 0.01
+
+[optimization]
+minimum_speedup = 1.05
+maximum_memory_ratio = 1.0
+
+[budget]
+run_seconds = 60
+parallel_experiments = 2
+gpu_hours = 10

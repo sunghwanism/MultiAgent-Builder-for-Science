@@ -1,0 +1,17 @@
+lead = "claude"
+
+[agents.researcher]
+kind = "agy"
+model = "gemini-helium-high"
+job = "finds and cites outside practice; writes nothing"
+
+[agents.researcher.fallback]
+kind = "codex"
+model = "gpt-6.2-sol"
+effort = "low"
+
+[agents.porter]
+kind = "codex"
+model = "gpt-6.2-sol"
+effort = "medium"
+job = "makes finished work run in every CLI"

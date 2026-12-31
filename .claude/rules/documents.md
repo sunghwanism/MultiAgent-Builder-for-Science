@@ -1,0 +1,1 @@
+../../rules/documents.md
