@@ -235,3 +235,8 @@ docs/changes/*
 .env
 .env.*
 !.env.example
+
+# Local project maps and macOS metadata
+/.project-map/
+/graphify-out/
+.DS_Store

@@ -6,6 +6,7 @@ This folder builds and maintains the agent team of the project around it. The pr
 
 | Step | Skill | Result |
 |---|---|---|
+| 0. Environment | `python3 kit/check_env.py` | services logged in; herdr and graphify installed, Obsidian included by default |
 | 1. Set up | `setup-project` | goal in `intent/`, paths and commands in `project.toml` |
 | 2. Install | `tailor-template` | chosen parts, written into the project for each CLI |
 | 3. Work | `run-team` | agents in herdr panes, started in the project |
@@ -13,7 +14,9 @@ This folder builds and maintains the agent team of the project around it. The pr
 | 5. Check | `review-usage`, `evaluate-agents` | what is unused, broken or not helping |
 | 6. Improve | `add-part`, then step 2 again | an agreed change, recorded and judged later |
 
-Start with `python kit/doctor.py`. Unless it prints `ready`, begin at step 1.
+For step 0, ask which services to use if unspecified. The script detects the system. If the human declines Obsidian, pass `--no-obsidian` on every check and installation. Stop at `environment: ready` for environment-only requests.
+
+For project setup, run `python kit/doctor.py`. Unless it prints `ready`, begin at step 1.
 
 ## Map
 
@@ -30,6 +33,7 @@ Start with `python kit/doctor.py`. Unless it prints `ready`, begin at step 1.
 ## Always
 
 - Edit the source here, never the installed copy in the project.
+- Before editing Python read `rules/code.md`; before editing docs, skills or rules read `rules/documents.md`.
 - `core` parts work for any project and never need a `research` part.
 - Use a skill's script before writing your own. Extend the script when it falls short.
 - Save, change or delete skills, specs, rules or memory only after the human agrees to exactly that. Show the exact text or files and let them answer each item separately. Silence, a general "go on" or a yes to something else is not consent. If they cannot answer now, put the proposal in your reply and change nothing.

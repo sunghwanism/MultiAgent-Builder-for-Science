@@ -24,4 +24,4 @@ known-first-party = ["kit"]
 
 [tool.pytest.ini_options]
 addopts = "-q -n 4 --import-mode=importlib"
-testpaths = ["skills", "rules"]
+testpaths = ["kit", "skills", "rules"]
